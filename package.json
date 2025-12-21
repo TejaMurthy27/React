@@ -1,0 +1,24 @@
+{
+  "name": "myapp",
+  "version": "1.0.0",
+  "description": "",
+  "homepage": "https://github.com/TejaMurthy27/React#readme",
+  "bugs": {
+    "url": "https://github.com/TejaMurthy27/React/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TejaMurthy27/React.git"
+  },
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "scripts": {
+    "test": "jest"
+  },
+  "dependencies": {
+    "parcel": "^2.16.3",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3"
+  }
+}

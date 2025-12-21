@@ -1,0 +1,5 @@
+node_modules/
+.pacel-cache/
+dist/   
+.parcel-cache/data.mdb
+.parcel-cache/lock.mdb
