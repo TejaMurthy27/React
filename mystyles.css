@@ -216,6 +216,26 @@ nav ul li a {
   cursor: pointer;
 }
 
+.btn {
+  background-color: #4CAF50;
+  border: none;
+  color: white;
+  padding: 15px 32px;
+}
+
+.btn:hover {
+  cursor: pointer;
+}
+
+.filter-btn {
+  margin-top: 100px;
+}
+
+.filter-btn:hover {
+  background-color: #45a049;
+  cursor: pointer;
+}
+
 .category li.active {
   color: var(--clr-primary);
 }
