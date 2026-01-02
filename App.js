@@ -4,11 +4,15 @@ import HeaderComponent from "./Components/HeaderComponent";
 import BodyComponent from "./Components/BodyComponent";
 import FooterComponent from "./Components/FooterComponent";
 import { useState, useEffect } from "react";
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import About from "./Components/AboutComponent";
+import Contact from "./Components/ContactComponent";
+import Error from "./Components/ErrorPageComponent";
 
 const AppComponent = () => {
   const [resData,setresData] = useState(resItems);
   const [searchItem, setSearchTerm] = useState("");
-  let [filteredData,setfilteredData] = useState(resItems);
+  let [filteredData,setfilteredData] = useState(resItems); 
 
   useEffect(()=>{console.log("Intial")},[]);
 
@@ -34,5 +38,22 @@ const AppComponent = () => {
   );
 };
 
+const AppRouter = createBrowserRouter([
+  {
+    "path": "/",
+    "element": <AppComponent />,
+    "errorElement": <Error />
+  },
+  {
+     "path": "/about",
+      "element": <About />
+      },
+      {
+      "path": "/contact",
+      "element": <Contact />
+      } 
+  
+]);
+
 const root = ReactDOM.createRoot(document.getElementById("root"));
-root.render(<AppComponent />);
+root.render(<RouterProvider router={AppRouter} />);
