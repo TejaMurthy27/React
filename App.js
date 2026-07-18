@@ -16,14 +16,17 @@ const AppComponent = () => {
 
   useEffect(()=>{console.log("Intial")},[]);
 
+  var onchangeHandler = (e)=>setSearchTerm(e.target.value);
+  var filteredAbove50 = () => {
+            setresData(filteredData.filter((item) => item.price > 50));
+          }
+
   return (
     <div>  
        <HeaderComponent />
        <div>
-        <input type="text" value={searchItem} className="search-box" onChange={(e)=>setSearchTerm(e.target.value)} />
-        <button className="btn filter-btn" onClick={() => {
-            setresData(filteredData.filter((item) => item.price > 50));
-          }}>Filter orders above 50 rps.</button>
+        <input type="text" value={searchItem} className="search-box" onChange={onchangeHandler} />
+        <button className="btn filter-btn" onClick={filteredAbove50}>Filter orders above 50 rps.</button>
              <button className="btn search-btn" onClick={() => {
             setresData(filteredData.filter((item) => item.title.toLowerCase().includes(searchItem.toLowerCase())));
           }}>Search Item.</button>
