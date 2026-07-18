@@ -2,73 +2,72 @@ import ReactDOM from "react-dom/client";
 
 // Example - 1
 // JSX - JavaScript XML - React Element
-const jsx_singleLine = <h1>Hello World, JSX intoduced</h1>;
+const jsx_singleLine = <h1>Hello React single line</h1>;
 
 // JSX - JavaScript XML - Multiline - React Element
-const jsx_multiLine = (
+const jsx_multiLine =(
+  <div>
+    <h1>H1 - Hello React from multiline JSX</h1>
+     <h2>H2 - Hello React from multiline JSX</h2>
+  </div>
+)
+
+// React Component - Functional Component injecting react element
+const ReactComponent = ()=>{
+  return (
     <div>
-        <h1>Hello example1, JSX intoduced</h1>
+      <p>This is a paragraph inside the React component and injecting the react element.</p>
+      {jsx_multiLine}
     </div>
-);
-
-// React Component - Functional Component
-const ReactComponent = () =>{
-    return (
-        <div>
-            <h1>Hello from React Component</h1>
-
-            {jsx_multiLine}
-
-            <p>This is a paragraph inside a React component.</p>
-        </div>
-    );
+  )
 }
 
-
-// Example - 2
-// React Component - Functional Component
-const ReactComponent2 = () =>{
-    return (
-        <div>
-            <h1>Hello from React Component 2</h1>
-
-            <p>This is a paragraph inside a React component.</p>
-        </div>
-    );
+// Example - 2 React Component - Functional Component
+const ReactComponent2 =()=>{
+  return(
+    <div>
+      <h1>Hello React from ReactComponent2</h1>
+    </div>
+  )
 }
 
-// JSX - JavaScript XML - Multiline - React Element
+// JSX - JavaScript XML - Multiline - Injecting React component
 const jsx2_multiLine = (
-    <div>
-        <h1>Hello example2, JSX intoduced</h1>
-        {<ReactComponent2 />}
-    </div>
-);
+  <div>
+    <h1>H1 - Hello React injecting react component from multiline JSX</h1>
+     <ReactComponent2 />
+  </div>
+)
 
 // Example - 3
 // Component Composition
-const ReactComponent_1 = () =>{
-    return (
-        <div>
-            <h1>React Component 1</h1>
-
-            <p>This is a paragraph inside a React component. -1</p>
-        </div>
-    );
-}
+const ReactComponent_3 = () => {
+  return (
+    <div>
+      <h1>H1 - Hello React from ReactComponent_3</h1>
+      <ReactComponent2 />
+    </div>
+  );
+};
 
 //Another way of injecting functional component.
-const ReactComponent_2 = () =>{
-    return (
-        <div>
-            <h1>React Component 2</h1>
-            
-            {ReactComponent_1()}
-            <p>This is a paragraph inside a React component.-2 </p>
-        </div>
-    );
-}
+const ReactComponent_4 = () => {
+  return (
+    <div>
+      <h1>H1 - Hello React from ReactComponent_4</h1>
+      {ReactComponent_3()}
+    </div>
+  );
+};
 
+//Another way of injecting functional component.
+const ReactComponent_5 = () => {
+  return (
+    <div>
+      <span>H1 - Hello React from ReactComponent_5<ReactComponent_4/></span>
+    </div>
+  );
+};
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 
@@ -76,4 +75,4 @@ const root = ReactDOM.createRoot(document.getElementById("root"));
 //root.render(jsx2_multiLine);
 
 // Rendering React component.
-root.render(<ReactComponent_2 />);
+root.render(<ReactComponent_5 />);
